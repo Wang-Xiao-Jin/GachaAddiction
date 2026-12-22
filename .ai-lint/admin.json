@@ -1,4 +1,6 @@
 {
+  "scope": "project",
+  "role": "admin",
   "rules": [
     {
       "id": "gacha-no-client-import",

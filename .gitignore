@@ -42,3 +42,6 @@ repo/
 /src/generated/
 /log/测试.md
 /patches/
+
+# ai-lint private local lists
+.ai-lint/*.local.json
