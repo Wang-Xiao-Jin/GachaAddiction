@@ -1,0 +1,21 @@
+{
+  "rules": [
+    {
+      "id": "gacha-no-client-import",
+      "langs": [
+        "java"
+      ],
+      "paths": [
+        "src/main/java/xiaojin/gachaaddiction/cardpool/**",
+        "src/main/java/xiaojin/gachaaddiction/reward/**",
+        "src/main/java/xiaojin/gachaaddiction/execution/**",
+        "src/main/java/xiaojin/gachaaddiction/persistence/**",
+        "src/main/java/xiaojin/gachaaddiction/network/cts/**"
+      ],
+      "pattern": "^\\s*import\\s+(?:static\\s+)?(?:net\\.minecraft\\.client|net\\.neoforged\\.neoforge\\.client|com\\.mojang\\.blaze3d|xiaojin\\.gachaaddiction\\.(?:registry\\.)?client)\\.",
+      "severity": "error",
+      "message": "奖池、奖励、执行、持久化和服务端收包逻辑不能导入客户端实现，请将表现移到 client 或 registry/client，通过公共模型传递数据。",
+      "match_comments": false
+    }
+  ]
+}
