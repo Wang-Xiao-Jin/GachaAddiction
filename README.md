@@ -27,4 +27,4 @@
 
 ## 许可证
 
-本项目采用 CC BY-NC-SA 4.0 协议。
+项目许可条款见 [GNU LGPL 3.0](LICENSE)。

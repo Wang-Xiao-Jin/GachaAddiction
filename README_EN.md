@@ -27,4 +27,4 @@ Version 2.0.0 is under development. See the [documentation index](log/README.md)
 
 ## License
 
-This project is licensed under CC BY-NC-SA 4.0.
+See [GNU LGPL 3.0](LICENSE) for the project license terms.
