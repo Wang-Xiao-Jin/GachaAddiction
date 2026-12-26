@@ -24,4 +24,4 @@ You can press SPACE to skip the current reel animation or hold ESC to dismiss al
 
 ## License
 
-This project is licensed under CC BY-NC-SA 4.0.
+See [GNU LGPL 3.0](LICENSE) for the project license terms.
