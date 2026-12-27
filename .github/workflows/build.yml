@@ -12,19 +12,42 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - name: Check for documentation-only changes
+        id: changes
+        if: github.event_name == 'pull_request' || (github.ref_type == 'branch' && !github.event.forced && !github.event.deleted)
+        shell: bash
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          # Compare the entire push or merged PR. Missing history and empty changes still build.
+          if git merge-base --is-ancestor "$BASE" HEAD 2>/dev/null &&
+             git diff --quiet --no-renames "$BASE" HEAD -- . \
+               ':(exclude)README.md' ':(exclude)README_EN.md' ':(exclude)AGENTS.md' \
+               ':(exclude,glob)docs/**/*.md' ':(exclude,glob)log/*.md' \
+               ':(exclude,glob).agents/skills/**/*.md' &&
+             changed_files=$(git diff --name-only --no-renames "$BASE" HEAD) &&
+             [[ -n "$changed_files" ]]; then
+            echo 'Only documentation changed. Skipping the Gradle build.'
+            echo 'skip_build=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup JDK 21
+        if: steps.changes.outputs.skip_build != 'true'
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Gradle
+        if: steps.changes.outputs.skip_build != 'true'
         uses: gradle/actions/setup-gradle@v4
 
       # This is needed to be able to run ./gradlew below
       # You can run `git update-index --chmod +x gradlew` then remove this step.
       - name: Make Gradle wrapper executable
+        if: steps.changes.outputs.skip_build != 'true'
         run: chmod +x ./gradlew
 
       - name: Build with Gradle
+        if: steps.changes.outputs.skip_build != 'true'
         run: ./gradlew build
